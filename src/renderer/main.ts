@@ -7148,6 +7148,7 @@ function renderModal(): string {
             <div class="field-row" style="flex-wrap:wrap">
               <span style="font-size:12px;font-weight:600">快速填充：</span>
               <button class="btn xs" data-ext-preset="openai">OpenAI</button>
+              <button class="btn xs" data-ext-preset="hermes">Hermes</button>
               <button class="btn xs" data-ext-preset="deepseek">DeepSeek</button>
               <button class="btn xs" data-ext-preset="ollama">Ollama 本地</button>
               <button class="btn xs" data-ext-preset="claude">Claude CLI</button>
@@ -11998,6 +11999,7 @@ function bindEvents(): void {
       el.onclick = () => {
         const p = el.dataset.extPreset;
         if (p === "openai") Object.assign(m, { agentKind: "openai_api", name: "GPT-4o", baseUrl: "https://api.openai.com/v1", model: "gpt-4o" });
+        if (p === "hermes") Object.assign(m, { agentKind: "openai_api", name: "Hermes", baseUrl: "https://your-hermes-endpoint/v1", model: "hermes" });
         if (p === "deepseek") Object.assign(m, { agentKind: "openai_api", name: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat" });
         if (p === "ollama") Object.assign(m, { agentKind: "openai_api", name: "Ollama-Qwen", baseUrl: "http://127.0.0.1:11434/v1", model: "qwen2.5:14b" });
         if (p === "claude") Object.assign(m, { agentKind: "local_cli", name: "Claude-Code", command: "claude", args: "-p" });
